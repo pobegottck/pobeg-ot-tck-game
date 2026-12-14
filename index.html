@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Побег от фургона ДЦК</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="game-wrapper">
+  <div class="hud">
+    <div class="hud-group">
+      <span id="scoreDisplay">Дистанция: 0 м</span>
+      <span id="bestDisplay">Рекорд: 0 м</span>
+      <span id="coinDisplay">🪙 Монеты: 0</span>
+    </div>
+    <span id="speedBadge">Скорость: 26 км/ч</span>
+  </div>
+
+  <div class="canvas-container">
+    <canvas id="gameCanvas" width="800" height="400"></canvas>
+    <input type="text" id="nickInput" class="canvas-nick-input" maxlength="16" placeholder="Введите ваш никнейм..." />
+  </div>
+
+  <div class="hint">
+    Управление: <b>ЛКМ / Пробел / W / ↑</b> или кнопка <b>Прыжок</b> &nbsp;|&nbsp; <b>ПКМ / S / ↓</b> или кнопка <b>Скольжение</b>
+  </div>
+</div>
+
+<script src="audio.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
