@@ -3,7 +3,6 @@ const scoreEl = document.getElementById("scoreDisplay"), bestEl = document.getEl
 const GROUND_Y = 332;
 nickInput.value = localStorage.getItem("dck_runner_nick") || "";
 let bestScore = Number(localStorage.getItem("dck_runner_best") || 0), coins = Number(localStorage.getItem("dck_runner_coins") || 0);
-
 const HERO_SKINS = new Array(
   { id: "default", name: "Классический", price: 0, shirt: "#2563eb", shorts: "#facc15", hair: "#1e293b", sole: "#7dd3fc", mask: false, hat: null },
   { id: "phantom", name: "Ночной фантом", price: 150, shirt: "#09090b", shorts: "#09090b", hair: "#09090b", sole: "#ef4444", mask: true, hat: null },
@@ -26,12 +25,10 @@ const CRATES = new Array(
   { id: "elite", name: "Элитный ящик", price: 480, color: "#a855f7", weightPower: 1.0 },
   { id: "legend", name: "Легендарный ящик", price: 950, color: "#f59e0b", weightPower: 0.72 }
 );
-
 let ownedHeroSkins = JSON.parse(localStorage.getItem("dck_owned_hero") || '["default"]');
 let ownedVanSkins = JSON.parse(localStorage.getItem("dck_owned_van") || '["default"]');
 let equippedHeroId = localStorage.getItem("dck_eq_hero") || "default";
 let equippedVanId = localStorage.getItem("dck_eq_van") || "default";
-
 function updateHud() { bestEl.textContent = "Рекорд: " + bestScore + " м"; coinEl.textContent = "🪙 Монеты: " + coins; }
 updateHud();
 function saveEconomy() {
@@ -42,7 +39,6 @@ function saveEconomy() {
   localStorage.setItem("dck_eq_van", equippedVanId);
   updateHud();
 }
-
 const QUEST_POOL = new Array(
   { id: "slide_birds", title: "Проскользи под 4 птицами", target: 4, reward: 60 },
   { id: "run_clean", title: "Пробеги 350 м без ударов", target: 350, reward: 80 },
@@ -78,12 +74,10 @@ function formatQuestTimer() {
   const left = Math.max(0, THREE_HOURS_MS - (Date.now() - questState.createdAt));
   return String(Math.floor(left / 3600000)).padStart(2, "0") + ":" + String(Math.floor((left % 3600000) / 60000)).padStart(2, "0") + ":" + String(Math.floor((left % 60000) / 1000)).padStart(2, "0");
 }
-
 const nightSkyGrad = ctx.createLinearGradient(0, 0, 0, GROUND_Y); nightSkyGrad.addColorStop(0, "#060913"); nightSkyGrad.addColorStop(0.55, "#0f172a"); nightSkyGrad.addColorStop(1, "#1e293b");
 const dawnSkyGrad = ctx.createLinearGradient(0, 0, 0, GROUND_Y); dawnSkyGrad.addColorStop(0, "#1e1b4b"); dawnSkyGrad.addColorStop(0.55, "#7c2d12"); dawnSkyGrad.addColorStop(1, "#f59e0b");
 const beachSkyGrad = ctx.createLinearGradient(0, 0, 0, 260); beachSkyGrad.addColorStop(0, "#0284c7"); beachSkyGrad.addColorStop(1, "#7dd3fc");
 const sandGrad = ctx.createLinearGradient(0, 265, 0, canvas.height); sandGrad.addColorStop(0, "#fde047"); sandGrad.addColorStop(1, "#eab308");
-
 let gameState = "menu", menuScreen = "main", shopTab = "hero", shopSelectedIdx = 0, crateDropResult = null;
 let distanceMeters = 0, cleanRunMeters = 0, lastCoinMilestone = 0, currentSpeedKmh = 26, frame = 0;
 let roadOffset = 0, farBuildingOffset = 0, nearBuildingOffset = 0, lampOffset = 0;
@@ -91,7 +85,6 @@ let stunTimer = 0, boostTimer = 0, magnetTimer = 0, hasShield = false;
 const NORMAL_VAN_X = 45, CLOSE_VAN_X = 185;
 let doorSlide = 0, doorOpening = false, sceneTimer = 0, runnerStartSceneX = 0, runnerVisible = true, vanTurnScale = 1, vanFacingLeft = false;
 let explosion = { x: 0, y: 0, active: false, smokeAlpha: 0 }, activeSpeech = { text: "", x: 0, y: 0, timer: 0 }, chaseShoutTimer = 140;
-
 const runner = { x: 375, y: GROUND_Y, w: 22, h: 46, vy: 0, gravity: 0.78, jumpPower: -12.0, grounded: true, sliding: false, slideTimer: 0 };
 const van = { x: NORMAL_VAN_X, y: GROUND_Y - 70, w: 152, h: 70 };
 const agent1 = { x: 0, y: GROUND_Y, visible: false }, agent2 = { x: 0, y: GROUND_Y, visible: false };
@@ -99,7 +92,6 @@ let obstacles = new Array(), birds = new Array(), trackItems = new Array();
 let rainDrops = Array.from({ length: 45 }, () => ({ x: Math.random() * canvas.width, y: Math.random() * GROUND_Y, l: 10 + Math.random() * 10 }));
 let nextSpawnTimer = 85, leaderboardScroll = 0;
 const touchJumpBtn = { x: 24, y: 315, w: 120, h: 52 }, touchSlideBtn = { x: 656, y: 315, w: 120, h: 52 };
-
 function getLeaderboard() {
   const list = JSON.parse(localStorage.getItem("dck_leaderboard_top50") || "[]");
   list.sort((a, b) => b.meters - a.meters);
@@ -142,7 +134,6 @@ function doSlide() {
   else { if (runner.vy < 0) runner.vy = 0; runner.vy += 12; runner.sliding = true; runner.slideTimer = 38; }
 }
 function hitBox(mx, my, r) { return mx >= r.x && mx <= r.x + r.w && my >= r.y && my <= r.y + r.h; }
-
 canvas.addEventListener("contextmenu", e => e.preventDefault());
 canvas.addEventListener("mousedown", e => {
   const rect = canvas.getBoundingClientRect(), mx = (e.clientX - rect.left) * (canvas.width / rect.width), my = (e.clientY - rect.top) * (canvas.height / rect.height);
