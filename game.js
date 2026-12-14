@@ -191,10 +191,8 @@ const van = {
   h: 70
 };
 
-const agents = new Array(
-  { x: 0, y: GROUND_Y, visible: false },
-  { x: 0, y: GROUND_Y, visible: false }
-);
+const agent1 = { x: 0, y: GROUND_Y, visible: false };
+const agent2 = { x: 0, y: GROUND_Y, visible: false };
 
 let obstacles = new Array();
 let birds = new Array();
@@ -280,8 +278,8 @@ function startGame() {
   doorSlide = 0;
   doorOpening = false;
   explosion.active = false;
-  agents[0].visible = false;
-  agents[1].visible = false;
+  agent1.visible = false;
+  agent2.visible = false;
   activeSpeech.timer = 0;
   chaseShoutTimer = 115;
 }
