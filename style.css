@@ -3,7 +3,6 @@
   user-select: none;
   -webkit-user-select: none;
 }
-
 body {
   margin: 0;
   padding: 12px;
@@ -16,7 +15,6 @@ body {
   justify-content: center;
   min-height: 100vh;
 }
-
 .game-wrapper {
   width: 100%;
   max-width: 860px;
@@ -26,7 +24,6 @@ body {
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
   border: 1px solid #263042;
 }
-
 .hud {
   display: flex;
   justify-content: space-between;
@@ -37,20 +34,17 @@ body {
   flex-wrap: wrap;
   gap: 8px;
 }
-
 .hud-group {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
 }
-
 .hud span {
   background: #0f172a;
   padding: 6px 12px;
   border-radius: 8px;
   border: 1px solid #334155;
 }
-
 .canvas-container {
   position: relative;
   width: 100%;
@@ -58,7 +52,6 @@ body {
   overflow: hidden;
   background: #070b14;
 }
-
 canvas {
   width: 100%;
   height: auto;
@@ -66,7 +59,6 @@ canvas {
   cursor: pointer;
   touch-action: manipulation;
 }
-
 .canvas-nick-input {
   position: absolute;
   left: 50%;
@@ -86,11 +78,9 @@ canvas {
   -webkit-user-select: text;
   z-index: 5;
 }
-
 .canvas-nick-input.hidden {
   display: none;
 }
-
 .hint {
   text-align: center;
   margin-top: 8px;
