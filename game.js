@@ -13,7 +13,7 @@ nickInput.value = localStorage.getItem("dck_runner_nick") || "";
 let bestScore = Number(localStorage.getItem("dck_runner_best") || 0);
 let coins = Number(localStorage.getItem("dck_runner_coins") || 0);
 
-const HERO_SKINS = [
+const HERO_SKINS = new Array(
   { id: "default", name: "Классический", price: 0, shirt: "#2563eb", shorts: "#facc15", hair: "#1e293b", sole: "#7dd3fc", mask: false, hat: null },
   { id: "phantom", name: "Ночной фантом", price: 150, shirt: "#09090b", shorts: "#09090b", hair: "#09090b", sole: "#ef4444", mask: true, hat: null },
   { id: "office", name: "Офисный планктон", price: 250, shirt: "#f8fafc", shorts: "#1e293b", hair: "#451a03", sole: "#94a3b8", mask: false, tie: "#dc2626" },
@@ -21,22 +21,22 @@ const HERO_SKINS = [
   { id: "knight", name: "Рыцарь в ведре", price: 650, shirt: "#94a3b8", shorts: "#475569", hair: "#64748b", sole: "#38bdf8", mask: false, hat: "bucket" },
   { id: "alien", name: "Пришелец с Марса", price: 950, shirt: "#16a34a", shorts: "#15803d", hair: "#4ade80", sole: "#a3e635", mask: false, hat: "alien" },
   { id: "cyber", name: "Кибер-панк 2099", price: 1400, shirt: "#7e22ce", shorts: "#0f172a", hair: "#ec4899", sole: "#22d3ee", mask: true, hat: "visor" }
-];
+);
 
-const VAN_SKINS = [
+const VAN_SKINS = new Array(
   { id: "default", name: "Чёрный фургон ДЦК", price: 0, body: "#09090b", stripe: null, style: "standard" },
   { id: "taxi", name: "Бешеное такси", price: 300, body: "#facc15", stripe: "#09090b", style: "taxi" },
   { id: "school", name: "Школьный автобус", price: 550, body: "#f59e0b", stripe: "#1e293b", style: "bus" },
   { id: "ambulance", name: "Скорая помощь", price: 850, body: "#f8fafc", stripe: "#ef4444", style: "medic" },
   { id: "icecream", name: "Ретро-мороженое", price: 1250, body: "#67e8f9", stripe: "#f472b6", style: "icecream" },
   { id: "pig", name: "Розовый свин-фургон", price: 2000, body: "#f9a8d4", stripe: "#db2777", style: "pig" }
-];
+);
 
-const CRATES = [
+const CRATES = new Array(
   { id: "common", name: "Обычный ящик", price: 180, color: "#3b82f6", weightPower: 1.35 },
   { id: "elite", name: "Элитный ящик", price: 480, color: "#a855f7", weightPower: 1.0 },
   { id: "legend", name: "Легендарный ящик", price: 950, color: "#f59e0b", weightPower: 0.72 }
-];
+);
 
 let ownedHeroSkins = JSON.parse(localStorage.getItem("dck_owned_hero") || '["default"]');
 let ownedVanSkins = JSON.parse(localStorage.getItem("dck_owned_van") || '["default"]');
@@ -58,14 +58,14 @@ function saveEconomy() {
   updateHud();
 }
 
-const QUEST_POOL = [
+const QUEST_POOL = new Array(
   { id: "slide_birds", title: "Проскользи под 4 птицами", target: 4, reward: 60 },
   { id: "run_clean", title: "Пробеги 350 м без ударов", target: 350, reward: 80 },
   { id: "collect_coins", title: "Собери 15 монет", target: 15, reward: 55 },
   { id: "jump_obs", title: "Перепрыгни 8 препятствий", target: 8, reward: 65 },
   { id: "use_bonus", title: "Подбери 2 бонуса на трассе", target: 2, reward: 70 },
   { id: "run_total", title: "Пробеги 600 м суммарно", target: 600, reward: 90 }
-];
+);
 
 const THREE_HOURS_MS = 3 * 60 * 60 * 1000;
 
@@ -73,7 +73,7 @@ function loadQuests() {
   const now = Date.now();
   let saved = JSON.parse(localStorage.getItem("dck_quests_state") || "null");
   if (!saved || now - saved.createdAt >= THREE_HOURS_MS) {
-    const shuffled = [...QUEST_POOL].sort(() => Math.random() - 0.5).slice(0, 3);
+    const shuffled = QUEST_POOL.slice().sort(() => Math.random() - 0.5).slice(0, 3);
     saved = {
       createdAt: now,
       items: shuffled.map((q) => ({ ...q, progress: 0, claimed: false }))
@@ -191,14 +191,14 @@ const van = {
   h: 70
 };
 
-const agents = [
+const agents = new Array(
   { x: 0, y: GROUND_Y, visible: false },
   { x: 0, y: GROUND_Y, visible: false }
-];
+);
 
-let obstacles = [];
-let birds = [];
-let trackItems = [];
+let obstacles = new Array();
+let birds = new Array();
+let trackItems = new Array();
 let rainDrops = Array.from({ length: 45 }, () => ({
   x: Math.random() * canvas.width,
   y: Math.random() * GROUND_Y,
@@ -233,19 +233,19 @@ function openBeachMenu() {
   gameState = "menu";
   menuScreen = "main";
   leaderboardScroll = 0;
-  updateDroneHum(0, false);
+  if (typeof updateDroneHum === "function") updateDroneHum(0, false);
   nickInput.classList.remove("hidden");
 }
 
 function showMiniGameOver() {
   saveScore(distanceMeters);
   gameState = "gameover_modal";
-  updateDroneHum(0, false);
+  if (typeof updateDroneHum === "function") updateDroneHum(0, false);
 }
 
 function startGame() {
-  ensureAudio();
-  setupDroneAudio();
+  if (typeof ensureAudio === "function") ensureAudio();
+  if (typeof setupDroneAudio === "function") setupDroneAudio();
   const nick = nickInput.value.trim() || "Бегун";
   localStorage.setItem("dck_runner_nick", nick);
   nickInput.classList.add("hidden");
@@ -261,9 +261,9 @@ function startGame() {
   magnetTimer = 0;
   hasShield = false;
 
-  obstacles = [];
-  birds = [];
-  trackItems = [];
+  obstacles = new Array();
+  birds = new Array();
+  trackItems = new Array();
   nextSpawnTimer = 80;
 
   runner.x = 375;
@@ -298,11 +298,3 @@ function doJump() {
 
 function doSlide() {
   if (gameState !== "playing") return;
-  if (runner.grounded) {
-    runner.vy = 0;
-    runner.y = GROUND_Y;
-    runner.sliding = true;
-    runner.slideTimer = 38;
-  } else {
-    if (runner.vy < 0) runner.vy = 0;
-    runner.vy += 12;
