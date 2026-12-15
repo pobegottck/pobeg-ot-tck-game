@@ -14,38 +14,32 @@ let bestScore = Number(localStorage.getItem("dck_runner_best") || 0);
 let coins = Number(localStorage.getItem("dck_runner_coins") || 0);
 
 const HERO_SKINS = [
-  { id: "default", name: "Классический", price: 0, shirt: "#2563eb", shorts: "#facc15", hair: "#1e293b", mask: false },
-  { id: "phantom", name: "Ночной фантом", price: 150, shirt: "#09090b", shorts: "#09090b", hair: "#09090b", mask: true },
-  { id: "office", name: "Офисный планктон", price: 250, shirt: "#f8fafc", shorts: "#1e293b", hair: "#451a03", mask: false },
-  { id: "banana", name: "Человек-банан", price: 400, shirt: "#facc15", shorts: "#eab308", hair: "#713f12", mask: false },
-  { id: "knight", name: "Рыцарь в ведре", price: 650, shirt: "#94a3b8", shorts: "#475569", hair: "#64748b", mask: false },
-  { id: "alien", name: "Пришелец с Марса", price: 950, shirt: "#16a34a", shorts: "#15803d", hair: "#4ade80", mask: false },
-  { id: "cyber", name: "Кибер-панк 2099", price: 1400, shirt: "#7e22ce", shorts: "#0f172a", hair: "#ec4899", mask: true },
-  { id: "snow", name: "Ледяной страж", price: 1800, shirt: "#e0f2fe", shorts: "#0284c7", hair: "#7dd3fc", mask: false },
-  { id: "fire", name: "Огненный бегун", price: 2200, shirt: "#dc2626", shorts: "#7f1d1d", hair: "#f97316", mask: false },
-  { id: "ninja", name: "Тёмный ниндзя", price: 2600, shirt: "#111827", shorts: "#111827", hair: "#111827", mask: true },
-  { id: "gold", name: "Золотой чемпион", price: 3500, shirt: "#f59e0b", shorts: "#92400e", hair: "#fde047", mask: false }
+  { id: "default", name: "Классический", price: 0, shirt: "#2563eb", shorts: "#facc15", hair: "#1e293b", sole: "#7dd3fc", mask: false, hat: null },
+  { id: "phantom", name: "Ночной фантом", price: 150, shirt: "#09090b", shorts: "#09090b", hair: "#09090b", sole: "#ef4444", mask: true, hat: null },
+  { id: "office", name: "Офисный планктон", price: 250, shirt: "#f8fafc", shorts: "#1e293b", hair: "#451a03", sole: "#94a3b8", mask: false, tie: "#dc2626" },
+  { id: "banana", name: "Человек-банан", price: 400, shirt: "#facc15", shorts: "#eab308", hair: "#713f12", sole: "#fef08a", mask: false, hat: "banana" },
+  { id: "knight", name: "Рыцарь в ведре", price: 650, shirt: "#94a3b8", shorts: "#475569", hair: "#64748b", sole: "#38bdf8", mask: false, hat: "bucket" },
+  { id: "alien", name: "Пришелец с Марса", price: 950, shirt: "#16a34a", shorts: "#15803d", hair: "#4ade80", sole: "#a3e635", mask: false, hat: "alien" },
+  { id: "cyber", name: "Кибер-панк 2099", price: 1400, shirt: "#7e22ce", shorts: "#0f172a", hair: "#ec4899", sole: "#22d3ee", mask: true, hat: "visor" }
 ];
 
 const VAN_SKINS = [
-  { id: "default", name: "Чёрный фургон ТЦК", price: 0, body: "#09090b", stripe: null },
-  { id: "taxi", name: "Бешеное такси", price: 300, body: "#facc15", stripe: "#09090b" },
-  { id: "school", name: "Школьный автобус", price: 550, body: "#f59e0b", stripe: "#1e293b" },
-  { id: "ambulance", name: "Скорая помощь", price: 850, body: "#f8fafc", stripe: "#ef4444" },
-  { id: "icecream", name: "Ретро-мороженое", price: 1250, body: "#67e8f9", stripe: "#f472b6" },
-  { id: "pig", name: "Розовый свин-фургон", price: 2000, body: "#f9a8d4", stripe: "#db2777" },
-  { id: "police", name: "Полицейский фургон", price: 2600, body: "#1d4ed8", stripe: "#ef4444" },
-  { id: "military", name: "Военный грузовик", price: 3200, body: "#3f6212", stripe: "#1a2e05" }
+  { id: "default", name: "Чёрный фургон ТЦК", price: 0, body: "#09090b", stripe: null, style: "standard" },
+  { id: "taxi", name: "Бешеное такси", price: 300, body: "#facc15", stripe: "#09090b", style: "taxi" },
+  { id: "school", name: "Школьный автобус", price: 550, body: "#f59e0b", stripe: "#1e293b", style: "bus" },
+  { id: "ambulance", name: "Скорая помощь", price: 850, body: "#f8fafc", stripe: "#ef4444", style: "medic" },
+  { id: "icecream", name: "Ретро-мороженое", price: 1250, body: "#67e8f9", stripe: "#f472b6", style: "icecream" },
+  { id: "pig", name: "Розовый свин-фургон", price: 2000, body: "#f9a8d4", stripe: "#db2777", style: "pig" }
 ];
 
 const CRATES = [
-  { id: "common", name: "Обычный ящик", price: 180 },
-  { id: "elite", name: "Элитный ящик", price: 480 },
-  { id: "legend", name: "Легендарный ящик", price: 950 }
+  { id: "common", name: "Обычный ящик", price: 180, color: "#3b82f6", weightPower: 1.35 },
+  { id: "elite", name: "Элитный ящик", price: 480, color: "#a855f7", weightPower: 1.0 },
+  { id: "legend", name: "Легендарный ящик", price: 950, color: "#f59e0b", weightPower: 0.72 }
 ];
 
-let ownedHero = JSON.parse(localStorage.getItem("dck_owned_hero") || '["default"]');
-let ownedVan = JSON.parse(localStorage.getItem("dck_owned_van") || '["default"]');
+let ownedHeroSkins = JSON.parse(localStorage.getItem("dck_owned_hero") || '["default"]');
+let ownedVanSkins = JSON.parse(localStorage.getItem("dck_owned_van") || '["default"]');
 let equippedHeroId = localStorage.getItem("dck_eq_hero") || "default";
 let equippedVanId = localStorage.getItem("dck_eq_van") || "default";
 
@@ -57,8 +51,8 @@ updateHud();
 
 function saveEconomy() {
   localStorage.setItem("dck_runner_coins", coins);
-  localStorage.setItem("dck_owned_hero", JSON.stringify(ownedHero));
-  localStorage.setItem("dck_owned_van", JSON.stringify(ownedVan));
+  localStorage.setItem("dck_owned_hero", JSON.stringify(ownedHeroSkins));
+  localStorage.setItem("dck_owned_van", JSON.stringify(ownedVanSkins));
   localStorage.setItem("dck_eq_hero", equippedHeroId);
   localStorage.setItem("dck_eq_van", equippedVanId);
   updateHud();
@@ -69,18 +63,21 @@ const QUEST_POOL = [
   { id: "run_clean", title: "Пробеги 350 м без ударов", target: 350, reward: 80 },
   { id: "collect_coins", title: "Собери 15 монет", target: 15, reward: 55 },
   { id: "jump_obs", title: "Перепрыгни 8 препятствий", target: 8, reward: 65 },
-  { id: "use_bonus", title: "Подбери 2 бонуса", target: 2, reward: 70 },
+  { id: "use_bonus", title: "Подбери 2 бонуса на трассе", target: 2, reward: 70 },
   { id: "run_total", title: "Пробеги 600 м суммарно", target: 600, reward: 90 }
 ];
 
-const THREE_HOURS = 3 * 60 * 60 * 1000;
+const THREE_HOURS_MS = 3 * 60 * 60 * 1000;
 
 function loadQuests() {
   const now = Date.now();
   let saved = JSON.parse(localStorage.getItem("dck_quests_state") || "null");
-  if (!saved || now - saved.createdAt >= THREE_HOURS) {
+  if (!saved || now - saved.createdAt >= THREE_HOURS_MS) {
     const shuffled = [...QUEST_POOL].sort(() => Math.random() - 0.5).slice(0, 3);
-    saved = { createdAt: now, items: shuffled.map((q) => ({ ...q, progress: 0, claimed: false })) };
+    saved = {
+      createdAt: now,
+      items: shuffled.map((q) => ({ ...q, progress: 0, claimed: false }))
+    };
     localStorage.setItem("dck_quests_state", JSON.stringify(saved));
   }
   return saved;
@@ -92,11 +89,11 @@ function saveQuests() {
   localStorage.setItem("dck_quests_state", JSON.stringify(questState));
 }
 
-function addQuestProgress(id, amount, isSet = false) {
+function addQuestProgress(questId, amount, isSet = false) {
   questState = loadQuests();
   let changed = false;
   questState.items.forEach((q) => {
-    if (q.id === id && !q.claimed) {
+    if (q.id === questId && !q.claimed) {
       q.progress = isSet ? Math.max(q.progress, amount) : q.progress + amount;
       if (q.progress >= q.target) {
         q.progress = q.target;
@@ -111,7 +108,7 @@ function addQuestProgress(id, amount, isSet = false) {
 }
 
 function formatQuestTimer() {
-  const left = Math.max(0, THREE_HOURS - (Date.now() - questState.createdAt));
+  const left = Math.max(0, THREE_HOURS_MS - (Date.now() - questState.createdAt));
   const h = Math.floor(left / 3600000);
   const m = Math.floor((left % 3600000) / 60000);
   const s = Math.floor((left % 60000) / 1000);
@@ -178,77 +175,43 @@ function saveScore(meters) {
 }
 
 function openMenu() {
-  gameState = "menu";
-  menuScreen = "main";
-  updateDroneHum(0, false);
-  nickInput.classList.remove("hidden");
+  gameState = "menu"; menuScreen = "main";
+  updateDroneHum(0, false); nickInput.classList.remove("hidden");
 }
 
 function showGameOver() {
-  saveScore(distanceMeters);
-  gameState = "gameover_modal";
-  updateDroneHum(0, false);
+  saveScore(distanceMeters); gameState = "gameover_modal"; updateDroneHum(0, false);
 }
 
 function startGame() {
-  ensureAudio();
-  setupDroneAudio();
+  ensureAudio(); setupDroneAudio();
   const nick = nickInput.value.trim() || "Бегун";
   localStorage.setItem("dck_runner_nick", nick);
   nickInput.classList.add("hidden");
 
   gameState = "playing";
-  distanceMeters = 0;
-  cleanRunMeters = 0;
-  currentSpeedKmh = 26;
-  frame = 0;
-  stunTimer = 0;
-  boostTimer = 0;
-  hasShield = false;
-
-  obstacles = [];
-  drones = [];
-  trackItems = [];
+  distanceMeters = 0; cleanRunMeters = 0; currentSpeedKmh = 26; frame = 0;
+  stunTimer = 0; boostTimer = 0; hasShield = false;
+  obstacles = []; drones = []; trackItems = [];
   spawnCooldown = 80;
-
-  runner.x = 375;
-  runner.y = GROUND_Y;
-  runner.vy = 0;
-  runner.grounded = true;
-  runner.sliding = false;
-  runner.slideTimer = 0;
-
-  van.x = NORMAL_VAN_X;
-  chaseShoutTimer = 115;
+  runner.x = 375; runner.y = GROUND_Y; runner.vy = 0; runner.grounded = true; runner.sliding = false; runner.slideTimer = 0;
+  van.x = NORMAL_VAN_X; chaseShoutTimer = 115;
 }
 
 function doJump() {
   if (gameState !== "playing") return;
-  if (runner.grounded) {
-    runner.sliding = false;
-    runner.slideTimer = 0;
-    runner.vy = runner.jumpPower;
-    runner.grounded = false;
-  }
+  if (runner.grounded) { runner.sliding = false; runner.slideTimer = 0; runner.vy = runner.jumpPower; runner.grounded = false; }
 }
 
 function doSlide() {
   if (gameState !== "playing") return;
-  if (runner.grounded) {
-    runner.vy = 0;
-    runner.y = GROUND_Y;
-    runner.sliding = true;
-    runner.slideTimer = 38;
-  } else {
-    if (runner.vy < 0) runner.vy = 0;
-    runner.vy += 12;
-  }
+  if (runner.grounded) { runner.vy = 0; runner.y = GROUND_Y; runner.sliding = true; runner.slideTimer = 38; }
+  else { if (runner.vy < 0) runner.vy = 0; runner.vy += 12; }
 }
 
 canvas.addEventListener("mousedown", (e) => {
   if (gameState !== "playing") return;
-  if (e.button === 0) doJump();
-  else if (e.button === 2) doSlide();
+  if (e.button === 0) doJump(); else if (e.button === 2) doSlide();
 });
 canvas.addEventListener("contextmenu", (e) => e.preventDefault());
 window.addEventListener("keydown", (e) => {
@@ -260,30 +223,18 @@ window.addEventListener("keydown", (e) => {
 function updatePlaying() {
   frame++;
   currentSpeedKmh = Math.min(72, 26 + distanceMeters * 0.03);
-
   const speedPx = 5 + currentSpeedKmh * 0.06;
   distanceMeters += speedPx * 0.04;
   cleanRunMeters += speedPx * 0.04;
-
   roadOffset = (roadOffset - speedPx) % 80;
   farBuildingOffset = (farBuildingOffset - speedPx * 0.25) % 220;
   nearBuildingOffset = (nearBuildingOffset - speedPx * 0.6) % 180;
 
   if (!runner.grounded) {
-    runner.vy += runner.gravity;
-    runner.y += runner.vy;
-    if (runner.y >= GROUND_Y) {
-      runner.y = GROUND_Y;
-      runner.vy = 0;
-      runner.grounded = true;
-      runner.sliding = false;
-    }
+    runner.vy += runner.gravity; runner.y += runner.vy;
+    if (runner.y >= GROUND_Y) { runner.y = GROUND_Y; runner.vy = 0; runner.grounded = true; runner.sliding = false; }
   }
-  if (runner.sliding) {
-    runner.slideTimer--;
-    if (runner.slideTimer <= 0) runner.sliding = false;
-  }
-
+  if (runner.sliding) { runner.slideTimer--; if (runner.slideTimer <= 0) runner.sliding = false; }
   if (stunTimer > 0) stunTimer--;
   if (boostTimer > 0) boostTimer--;
 
@@ -294,43 +245,28 @@ function updatePlaying() {
   if (spawnCooldown <= 0) {
     spawnCooldown = 55 + Math.floor(Math.random() * 50);
     const kind = Math.random();
-    if (kind < 0.55) {
-      obstacles.push({ x: canvas.width + 40, y: GROUND_Y - 34, w: 26, h: 34, hit: false });
-    } else if (kind < 0.85) {
-      drones.push({ x: canvas.width + 40, y: GROUND_Y - 105, w: 40, h: 20, hit: false, prop: 0 });
-    } else {
-      trackItems.push({ x: canvas.width + 40, y: GROUND_Y - 60, type: "coin", collected: false });
-    }
+    if (kind < 0.55) obstacles.push({ x: canvas.width + 40, y: GROUND_Y - 34, w: 26, h: 34, hit: false });
+    else if (kind < 0.85) drones.push({ x: canvas.width + 40, y: GROUND_Y - 105, w: 40, h: 20, hit: false, prop: 0 });
+    else trackItems.push({ x: canvas.width + 40, y: GROUND_Y - 60, type: "coin", collected: false });
   }
-
   if (frame % 140 === 0) trackItems.push({ x: canvas.width + 40, y: GROUND_Y - 70, type: "coin", collected: false });
   if (frame % 420 === 0) trackItems.push({ x: canvas.width + 40, y: GROUND_Y - 80, type: Math.random() < 0.5 ? "shield" : "boost", collected: false });
 
   obstacles.forEach((o) => (o.x -= speedPx));
-  drones.forEach((d) => { d.x -= speedPx * 1.3; d.prop += 0.4; });
+  drones.forEach((d) => { d.x -= speedPx * 1.2; d.prop += 0.4; });
   trackItems.forEach((i) => (i.x -= speedPx));
 
   obstacles.forEach((o) => {
     if (o.x + o.w > runner.x && o.x < runner.x + runner.w && runner.y + runner.h > o.y) {
-      if (!o.hit) {
-        o.hit = true;
-        if (!hasShield) { stunTimer = 60; cleanRunMeters = 0; voiceBirdHitRu(); }
-        else hasShield = false;
-      }
+      if (!o.hit) { o.hit = true; if (!hasShield) { stunTimer = 60; cleanRunMeters = 0; voiceBirdHitRu(); } else hasShield = false; }
     }
   });
 
   drones.forEach((d) => {
     if (d.x + d.w > runner.x && d.x < runner.x + runner.w) {
       if (!runner.sliding) {
-        if (!d.hit) {
-          d.hit = true;
-          if (!hasShield) { stunTimer = 50; cleanRunMeters = 0; voiceBirdHitRu(); }
-          else hasShield = false;
-        }
-      } else {
-        addQuestProgress("slide_drones", 1);
-      }
+        if (!d.hit) { d.hit = true; if (!hasShield) { stunTimer = 50; cleanRunMeters = 0; voiceBirdHitRu(); } else hasShield = false; }
+      } else addQuestProgress("slide_drones", 1);
     }
   });
 
@@ -346,11 +282,7 @@ function updatePlaying() {
 
   if (stunTimer > 0) {
     van.x += (CLOSE_VAN_X - van.x) * 0.15;
-    if (van.x > CLOSE_VAN_X - 15) {
-      voiceCaptureRu();
-      showGameOver();
-      return;
-    }
+    if (van.x > CLOSE_VAN_X - 15) { voiceCaptureRu(); showGameOver(); return; }
   }
 
   addQuestProgress("run_clean", cleanRunMeters, true);
@@ -367,55 +299,32 @@ function updatePlaying() {
 }
 
 function drawBackground() {
-  ctx.fillStyle = nightSkyGrad;
-  ctx.fillRect(0, 0, canvas.width, GROUND_Y);
-
+  ctx.fillStyle = nightSkyGrad; ctx.fillRect(0, 0, canvas.width, GROUND_Y);
   ctx.fillStyle = "#0b1220";
-  for (let i = 0; i < 8; i++) {
-    const bx = ((i * 220 + farBuildingOffset) % (canvas.width + 220)) - 110;
-    ctx.fillRect(bx, 180, 70, 150);
-  }
+  for (let i = 0; i < 8; i++) { const bx = ((i * 220 + farBuildingOffset) % (canvas.width + 220)) - 110; ctx.fillRect(bx, 180, 70, 150); }
   ctx.fillStyle = "#111827";
-  for (let i = 0; i < 6; i++) {
-    const bx = ((i * 180 + nearBuildingOffset) % (canvas.width + 180)) - 90;
-    ctx.fillRect(bx, 230, 55, 100);
-  }
-
-  ctx.fillStyle = "#1f2937";
-  ctx.fillRect(0, GROUND_Y, canvas.width, canvas.height - GROUND_Y);
+  for (let i = 0; i < 6; i++) { const bx = ((i * 180 + nearBuildingOffset) % (canvas.width + 180)) - 90; ctx.fillRect(bx, 230, 55, 100); }
+  ctx.fillStyle = "#1f2937"; ctx.fillRect(0, GROUND_Y, canvas.width, canvas.height - GROUND_Y);
   ctx.fillStyle = "#374151";
   for (let x = roadOffset; x < canvas.width; x += 80) ctx.fillRect(x, GROUND_Y + 10, 40, 4);
-
-  ctx.strokeStyle = "rgba(148,163,184,0.25)";
-  ctx.lineWidth = 1;
-  rainDrops.forEach((d) => {
-    ctx.beginPath();
-    ctx.moveTo(d.x, d.y);
-    ctx.lineTo(d.x - 2, d.y + d.l);
-    ctx.stroke();
-    d.y += 8;
-    if (d.y > GROUND_Y) { d.y = -10; d.x = Math.random() * canvas.width; }
-  });
+  ctx.strokeStyle = "rgba(148,163,184,0.25)"; ctx.lineWidth = 1;
+  rainDrops.forEach((d) => { ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(d.x - 2, d.y + d.l); ctx.stroke(); d.y += 8; if (d.y > GROUND_Y) { d.y = -10; d.x = Math.random() * canvas.width; } });
 }
 
 function drawVan() {
   const skin = VAN_SKINS.find((s) => s.id === equippedVanId) || VAN_SKINS[0];
-  ctx.save();
-  ctx.translate(van.x, van.y);
-  ctx.fillStyle = skin.body;
-  ctx.beginPath(); ctx.roundRect(0, 0, van.w, van.h, 10); ctx.fill();
+  ctx.save(); ctx.translate(van.x, van.y);
+  ctx.fillStyle = skin.body; ctx.beginPath(); ctx.roundRect(0, 0, van.w, van.h, 10); ctx.fill();
   if (skin.stripe) { ctx.fillStyle = skin.stripe; ctx.fillRect(0, 28, van.w, 8); }
   ctx.fillStyle = "#0ea5e9"; ctx.fillRect(van.w - 40, 12, 28, 22);
-  ctx.fillStyle = "#020617";
-  ctx.beginPath(); ctx.arc(28, van.h, 14, 0, Math.PI * 2); ctx.arc(van.w - 28, van.h, 14, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#020617"; ctx.beginPath(); ctx.arc(28, van.h, 14, 0, Math.PI * 2); ctx.arc(van.w - 28, van.h, 14, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = "#fde047"; ctx.beginPath(); ctx.arc(van.w - 6, 36, 6, 0, Math.PI * 2); ctx.fill();
   ctx.restore();
 }
 
 function drawRunner() {
   const skin = HERO_SKINS.find((s) => s.id === equippedHeroId) || HERO_SKINS[0];
-  ctx.save();
-  ctx.translate(runner.x, runner.y);
+  ctx.save(); ctx.translate(runner.x, runner.y);
   const h = runner.sliding ? runner.h * 0.55 : runner.h;
   ctx.fillStyle = skin.shorts; ctx.fillRect(-8, -h + 26, 7, h - 26); ctx.fillRect(2, -h + 26, 7, h - 26);
   ctx.fillStyle = skin.shirt; ctx.fillRect(-10, -h, 20, 28);
@@ -510,7 +419,7 @@ function handleMenuClick(x, y) {
       const cy = 140 + Math.floor(i / 4) * 110;
       if (x > cx && x < cx + 150 && y > cy && y < cy + 90) {
         const it = items[i];
-        const owned = shopTab === "hero" ? ownedHero : shopTab === "van" ? ownedVan : [];
+        const owned = shopTab === "hero" ? ownedHeroSkins : shopTab === "van" ? ownedVanSkins : [];
         const isOwned = shopTab === "crate" ? false : owned.includes(it.id);
         if (isOwned) {
           if (shopTab === "hero") equippedHeroId = it.id;
@@ -518,8 +427,8 @@ function handleMenuClick(x, y) {
           saveEconomy();
         } else if (coins >= it.price) {
           coins -= it.price;
-          if (shopTab === "hero") { ownedHero.push(it.id); equippedHeroId = it.id; }
-          else if (shopTab === "van") { ownedVan.push(it.id); equippedVanId = it.id; }
+          if (shopTab === "hero") { ownedHeroSkins.push(it.id); equippedHeroId = it.id; }
+          else if (shopTab === "van") { ownedVanSkins.push(it.id); equippedVanId = it.id; }
           saveEconomy();
         }
       }
@@ -577,9 +486,7 @@ function drawGameOverModal() {
 
 function loop() {
   requestAnimationFrame(loop);
-
   if (gameState === "playing") updatePlaying();
-
   if (gameState === "playing" || gameState === "gameover_modal") {
     drawBackground(); drawVan(); drawRunner(); drawEntities(); drawHudInGame();
   } else {
@@ -587,12 +494,9 @@ function loop() {
     else if (menuScreen === "leaderboard") drawLeaderboard();
     else drawMenu();
   }
-
   if (gameState === "gameover_modal") drawGameOverModal();
-
   const prox = gameState === "playing" ? Math.max(0, 1 - (runner.x - van.x) / 400) : 0;
   updateDroneHum(prox, gameState === "playing");
-
   if (gameState === "playing" && frame % chaseShoutTimer === 0) voiceChaseRu();
 }
 loop();
@@ -601,7 +505,6 @@ canvas.addEventListener("click", (e) => {
   const rect = canvas.getBoundingClientRect();
   const x = ((e.clientX - rect.left) / rect.width) * canvas.width;
   const y = ((e.clientY - rect.top) / rect.height) * canvas.height;
-
   if (gameState === "menu") handleMenuClick(x, y);
   else if (gameState === "gameover_modal") openMenu();
   else if (gameState === "playing") doJump();
